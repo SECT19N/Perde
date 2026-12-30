@@ -22,4 +22,6 @@ dependencies {
     api(libs.androidx.lifecycle.viewmodel)
     api(project(":domain"))
     implementation(libs.koin.core.viewmodel)
+    testImplementation(libs.junit)
+    testImplementation(libs.kotlinx.coroutines.test)
 }

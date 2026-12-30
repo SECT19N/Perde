@@ -16,6 +16,9 @@ class BrowseViewModel(private val catalog: CatalogRepository, private val langua
     private val state = MutableStateFlow<Load<List<Title>>>(Load.Loading)
     val titles = state.asStateFlow()
 
+    private val refreshingState = MutableStateFlow(false)
+    val refreshing = refreshingState.asStateFlow()
+
     private var list: TitleList? = null
     private var lastPage = 0
     private var isComplete = false
@@ -26,11 +29,27 @@ class BrowseViewModel(private val catalog: CatalogRepository, private val langua
         if (list == this.list) return
         job?.cancel()
         job = null
+        refreshingState.value = false
         this.list = list
         lastPage = 0
         isComplete = false
         state.value = Load.Loading
         loadMore()
+    }
+
+    /** Loads the first page again, keeping the current titles until then. */
+    fun refresh() {
+        val list = list ?: return
+        job?.cancel()
+        refreshingState.value = true
+        job = viewModelScope.launch {
+            catalog.titles(list, 1, language)?.let { page ->
+                lastPage = 1
+                isComplete = page.isLast
+                state.value = Load.Ready(page.titles.distinctBy { it.kind to it.id })
+            }
+            refreshingState.value = false
+        }
     }
 
     fun loadMore() {
