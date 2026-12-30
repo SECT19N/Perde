@@ -50,6 +50,7 @@ import dev.section.ui.mobile.shell.Choice
 import dev.section.ui.mobile.shell.ChoiceSheet
 import dev.section.ui.mobile.shell.EmptyBlock
 import dev.section.ui.mobile.shell.LoadFailed
+import dev.section.ui.mobile.shell.RefreshBox
 import dev.section.ui.mobile.shell.TabPage
 import dev.section.ui.mobile.shell.TitleImage
 import dev.section.ui.mobile.shell.drawable
@@ -72,44 +73,47 @@ internal fun TitlesTab(
     onOpen: (Route) -> Unit,
 ) {
     val titles by model.titles.collectAsState()
+    val refreshing by model.refreshing.collectAsState()
     val genres by genresModel.genres.collectAsState()
     var genreId by rememberSaveable { mutableStateOf<Int?>(null) }
     var sort by rememberSaveable { mutableStateOf(TitleSort.Popular) }
     LaunchedEffect(genreId, sort) { model.show(TitleList.All(kind, genreId, sort)) }
 
-    TabPage(name, profile, onAccount, onSearch = onSearch, spacing = 0.dp) {
-        item {
-            Row(
-                Modifier.padding(start = 16.dp, end = 16.dp, top = 12.dp, bottom = 16.dp),
-                horizontalArrangement = Arrangement.spacedBy(8.dp),
-            ) {
-                val found = (genres as? Load.Ready)?.value.orEmpty().map { Choice(it.genre.id, it.genre.name) }
-                Picker(
-                    stringResource(R.string.genre),
-                    listOf(Choice(null, stringResource(R.string.all_genres))) + found,
-                    genreId,
-                    onOpen = { if (genres == Load.Failed) genresModel.load() },
-                    onSelect = { genreId = it },
-                )
-                Picker(
-                    stringResource(R.string.sort),
-                    TitleSort.entries.map { Choice(it, stringResource(it.label)) },
-                    sort,
-                    onSelect = { sort = it },
-                )
+    RefreshBox(refreshing, enabled = titles != Load.Loading, model::refresh) {
+        TabPage(name, profile, onAccount, onSearch = onSearch, spacing = 0.dp) {
+            item {
+                Row(
+                    Modifier.padding(start = 16.dp, end = 16.dp, top = 12.dp, bottom = 16.dp),
+                    horizontalArrangement = Arrangement.spacedBy(8.dp),
+                ) {
+                    val found = (genres as? Load.Ready)?.value.orEmpty().map { Choice(it.genre.id, it.genre.name) }
+                    Picker(
+                        stringResource(R.string.genre),
+                        listOf(Choice(null, stringResource(R.string.all_genres))) + found,
+                        genreId,
+                        onOpen = { if (genres == Load.Failed) genresModel.load() },
+                        onSelect = { genreId = it },
+                    )
+                    Picker(
+                        stringResource(R.string.sort),
+                        TitleSort.entries.map { Choice(it, stringResource(it.label)) },
+                        sort,
+                        onSelect = { sort = it },
+                    )
+                }
             }
-        }
-        when (val load = titles) {
-            Load.Loading -> item { EmptyBlock(220, PerdeRadius.Hero) }
-            Load.Failed -> item { LoadFailed(model::loadMore) }
-            is Load.Ready -> {
-                load.value.firstOrNull()?.let { first ->
-                    item { LargeTitle(first, onOpen = { onOpen(Route.Details(first)) }) }
+            when (val load = titles) {
+                Load.Loading -> item { EmptyBlock(220, PerdeRadius.Hero) }
+                Load.Failed -> item { LoadFailed(model::loadMore) }
+                is Load.Ready -> {
+                    load.value.firstOrNull()?.let { first ->
+                        item { LargeTitle(first, onOpen = { onOpen(Route.Details(first)) }) }
+                    }
+                    posterGrid(load.value.drop(1), profile.appearance.postersPerRow, below = true) {
+                        onOpen(Route.Details(it))
+                    }
+                    item { LaunchedEffect(load.value.size, refreshing) { model.loadMore() } }
                 }
-                posterGrid(load.value.drop(1), profile.appearance.postersPerRow, below = true) {
-                    onOpen(Route.Details(it))
-                }
-                item { LaunchedEffect(load.value.size) { model.loadMore() } }
             }
         }
     }

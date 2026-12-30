@@ -6,6 +6,7 @@ import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Slider
 import androidx.compose.material3.SliderDefaults
+import androidx.compose.material3.SliderState
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.remember
@@ -25,15 +26,21 @@ internal fun StepSlider(value: Int, range: IntRange, label: String, onChange: (I
     val interactions = remember { MutableInteractionSource() }
     val colors =
         SliderDefaults.colors(inactiveTrackColor = MaterialTheme.colorScheme.surfaceContainerHighest)
+    val state = remember(range) {
+        SliderState(
+            value.toFloat(),
+            steps = range.last - range.first - 1,
+            trackRange = range.first.toFloat()..range.last.toFloat(),
+        )
+    }
+    state.value = value.toFloat()
     CompositionLocalProvider(LocalLayoutDirection provides LayoutDirection.Ltr) {
         Slider(
-            value = value.toFloat(),
+            state = state,
             onValueChange = { onChange(it.roundToInt()) },
             modifier = Modifier
                 .height(56.dp)
                 .semantics { contentDescription = label },
-            valueRange = range.first.toFloat()..range.last.toFloat(),
-            steps = range.last - range.first - 1,
             interactionSource = interactions,
             thumb = {
                 SliderDefaults.Thumb(interactions, colors = colors, thumbSize = DpSize(5.dp, 48.dp))
