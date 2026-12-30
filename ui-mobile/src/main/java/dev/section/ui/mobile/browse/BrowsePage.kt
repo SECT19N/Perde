@@ -15,6 +15,7 @@ import dev.section.presentation.catalog.Load
 import dev.section.ui.mobile.navigation.Route
 import dev.section.ui.mobile.shell.LoadFailed
 import dev.section.ui.mobile.shell.PageHeader
+import dev.section.ui.mobile.shell.RefreshBox
 import dev.section.ui.mobile.shell.posterGrid
 
 /** A grid of titles that loads more as it is scrolled. */
@@ -28,20 +29,23 @@ internal fun BrowsePage(
     onBack: () -> Unit,
 ) {
     val titles by model.titles.collectAsState()
+    val refreshing by model.refreshing.collectAsState()
     LaunchedEffect(list) { model.show(list) }
-    LazyColumn(
-        Modifier
-            .fillMaxSize()
-            .statusBarsPadding()
-            .navigationBarsPadding(),
-    ) {
-        item { PageHeader(name, onBack) }
-        when (val load = titles) {
-            Load.Loading -> Unit
-            Load.Failed -> item { LoadFailed(model::loadMore) }
-            is Load.Ready -> {
-                posterGrid(load.value, columns) { onOpen(Route.Details(it)) }
-                item { LaunchedEffect(load.value.size) { model.loadMore() } }
+    RefreshBox(refreshing, enabled = titles != Load.Loading, model::refresh) {
+        LazyColumn(
+            Modifier
+                .fillMaxSize()
+                .statusBarsPadding()
+                .navigationBarsPadding(),
+        ) {
+            item { PageHeader(name, onBack) }
+            when (val load = titles) {
+                Load.Loading -> Unit
+                Load.Failed -> item { LoadFailed(model::loadMore) }
+                is Load.Ready -> {
+                    posterGrid(load.value, columns) { onOpen(Route.Details(it)) }
+                    item { LaunchedEffect(load.value.size, refreshing) { model.loadMore() } }
+                }
             }
         }
     }
