@@ -10,8 +10,10 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Slider
+import androidx.compose.material3.SliderState
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.drawBehind
 import androidx.compose.ui.geometry.CornerRadius
@@ -36,14 +38,15 @@ private val HueThumbWidth = 17.dp
 internal fun HueSlider(hue: Int, onChange: (Int) -> Unit, modifier: Modifier = Modifier) {
     val label = stringResource(R.string.my_colour)
     val colors = MaterialTheme.colorScheme
+    val state = remember { SliderState(hue.toFloat(), trackRange = 0f..359f) }
+    state.value = hue.toFloat()
     CompositionLocalProvider(LocalLayoutDirection provides LayoutDirection.Ltr) {
         Slider(
-            value = hue.toFloat(),
+            state = state,
             onValueChange = { onChange(it.roundToInt()) },
             modifier = modifier
                 .height(56.dp)
                 .semantics { contentDescription = label },
-            valueRange = 0f..359f,
             thumb = {
                 Box(
                     Modifier
