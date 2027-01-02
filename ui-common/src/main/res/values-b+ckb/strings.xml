@@ -146,4 +146,15 @@
     <string name="done">تەواو</string>
     <string name="more">زیاتر</string>
     <string name="empty_list">هێشتا هیچ نییە</string>
+    <string name="settings">ڕێکخستن</string>
+    <string name="whos_watching">کێ سەیر دەکات؟</string>
+    <string name="popular_tonight">ئەمشەو بەناوبانگن</string>
+    <string name="save_hint">فیلمێک بکەرەوە و «پاشەکەوت لە» هەڵبژێرە.</string>
+    <string name="check_wifi">وایفای ئەم تیڤییە بپشکنە، پاشان دووبارە هەوڵبدەوە.</string>
+    <string name="leave_question">لە پەردە دەچیتە دەرەوە؟</string>
+    <string name="leave">دەرچوون</string>
+    <string name="stay">بمێنەوە</string>
+    <string name="all_lists">هەموو لیستەکان</string>
+    <string name="space">بۆشایی</string>
+    <string name="delete">سڕینەوە</string>
 </resources>

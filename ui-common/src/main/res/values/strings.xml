@@ -146,4 +146,15 @@
     <string name="done">Done</string>
     <string name="more">More</string>
     <string name="empty_list">Nothing here yet</string>
+    <string name="settings">Settings</string>
+    <string name="whos_watching">Who\'s watching?</string>
+    <string name="popular_tonight">Popular tonight</string>
+    <string name="save_hint">Open a title and choose Save to.</string>
+    <string name="check_wifi">Check the Wi-Fi on this TV, then try again.</string>
+    <string name="leave_question">Leave Perde?</string>
+    <string name="leave">Leave</string>
+    <string name="stay">Stay</string>
+    <string name="all_lists">All lists</string>
+    <string name="space">Space</string>
+    <string name="delete">Delete</string>
 </resources>

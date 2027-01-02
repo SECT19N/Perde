@@ -146,4 +146,15 @@
     <string name="done">تم</string>
     <string name="more">المزيد</string>
     <string name="empty_list">لا شيء هنا بعد</string>
+    <string name="settings">الإعدادات</string>
+    <string name="whos_watching">من يشاهد؟</string>
+    <string name="popular_tonight">رائج الليلة</string>
+    <string name="save_hint">افتح أي عمل واختر «حفظ في».</string>
+    <string name="check_wifi">تحقق من شبكة الواي فاي في التلفاز ثم حاول مجددًا.</string>
+    <string name="leave_question">مغادرة Perde؟</string>
+    <string name="leave">مغادرة</string>
+    <string name="stay">البقاء</string>
+    <string name="all_lists">كل القوائم</string>
+    <string name="space">مسافة</string>
+    <string name="delete">حذف</string>
 </resources>
