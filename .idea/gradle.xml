@@ -16,6 +16,7 @@
             <option value="$PROJECT_DIR$/perde-tv" />
             <option value="$PROJECT_DIR$/player" />
             <option value="$PROJECT_DIR$/presentation" />
+            <option value="$PROJECT_DIR$/ui-common" />
             <option value="$PROJECT_DIR$/ui-mobile" />
             <option value="$PROJECT_DIR$/ui-tv" />
           </set>
