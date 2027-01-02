@@ -7,7 +7,6 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.selection.toggleable
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Icon
@@ -24,16 +23,12 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
-import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import dev.section.domain.catalog.Title
 import dev.section.domain.profile.Profile
 import dev.section.domain.profile.SavedList
 import dev.section.ui.common.R
-import dev.section.ui.common.colorScheme
-import dev.section.ui.common.content
-import dev.section.ui.common.drawable
 import dev.section.ui.common.label
 import dev.section.ui.mobile.shell.NameField
 import dev.section.ui.mobile.shell.PerdeSheet
@@ -98,9 +93,17 @@ private fun ListChoice(list: SavedList, selected: Boolean, onClick: () -> Unit) 
             color = content,
             style = MaterialTheme.typography.labelLarge.copy(fontSize = 16.sp, lineHeight = 24.sp),
         )
-        Text(list.titles.size.toString(), color = content, style = MaterialTheme.typography.bodyMedium)
+        Text(
+            list.titles.size.toString(),
+            color = content,
+            style = MaterialTheme.typography.bodyMedium
+        )
         if (selected) {
-            Icon(painterResource(DesignR.drawable.ic_check), contentDescription = null, tint = content)
+            Icon(
+                painterResource(DesignR.drawable.ic_check),
+                contentDescription = null,
+                tint = content
+            )
         }
     }
 }

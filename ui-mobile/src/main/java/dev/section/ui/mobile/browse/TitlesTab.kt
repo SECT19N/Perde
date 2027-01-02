@@ -10,10 +10,8 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.material3.Button
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
@@ -31,7 +29,6 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
-import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
@@ -45,8 +42,6 @@ import dev.section.presentation.catalog.BrowseViewModel
 import dev.section.presentation.catalog.GenresViewModel
 import dev.section.presentation.catalog.Load
 import dev.section.ui.common.R
-import dev.section.ui.common.colorScheme
-import dev.section.ui.common.drawable
 import dev.section.ui.common.label
 import dev.section.ui.mobile.navigation.Route
 import dev.section.ui.mobile.shell.Choice
@@ -57,7 +52,6 @@ import dev.section.ui.mobile.shell.RefreshBox
 import dev.section.ui.mobile.shell.TabPage
 import dev.section.ui.mobile.shell.TitleImage
 import dev.section.ui.mobile.shell.posterGrid
-import kotlinx.coroutines.flow.drop
 import dev.section.designsystem.R as DesignR
 
 /** A tab with every movie or every series, by genre. */
@@ -86,7 +80,8 @@ internal fun TitlesTab(
                     Modifier.padding(start = 16.dp, end = 16.dp, top = 12.dp, bottom = 16.dp),
                     horizontalArrangement = Arrangement.spacedBy(8.dp),
                 ) {
-                    val found = (genres as? Load.Ready)?.value.orEmpty().map { Choice(it.genre.id, it.genre.name) }
+                    val found = (genres as? Load.Ready)?.value.orEmpty()
+                        .map { Choice(it.genre.id, it.genre.name) }
                     Picker(
                         stringResource(R.string.genre),
                         listOf(Choice(null, stringResource(R.string.all_genres))) + found,
@@ -185,7 +180,10 @@ private fun LargeTitle(title: Title, onOpen: () -> Unit) {
                 .background(MaterialTheme.colorScheme.background, RoundedCornerShape(22.dp))
                 .padding(start = 18.dp, end = 18.dp, top = 6.dp, bottom = 4.dp),
             color = MaterialTheme.colorScheme.primary,
-            style = MaterialTheme.typography.headlineMedium.copy(fontSize = 28.sp, lineHeight = 34.sp),
+            style = MaterialTheme.typography.headlineMedium.copy(
+                fontSize = 28.sp,
+                lineHeight = 34.sp
+            ),
         )
     }
 }

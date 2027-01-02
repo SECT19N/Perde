@@ -39,7 +39,11 @@ import dev.section.ui.tv.theme.colors
 
 /** A heading over a row of cards. Coming back to the row focuses the card that was focused last. */
 @Composable
-internal fun CardRow(heading: String, modifier: Modifier = Modifier, cards: LazyListScope.() -> Unit) {
+internal fun CardRow(
+    heading: String,
+    modifier: Modifier = Modifier,
+    cards: LazyListScope.() -> Unit
+) {
     Column(modifier) {
         Text(
             heading,
@@ -127,7 +131,12 @@ internal fun NamedPoster(
 
 /** A wide image with its [name] on it. */
 @Composable
-internal fun LabelledCard(name: String, image: String?, onClick: () -> Unit, modifier: Modifier = Modifier) {
+internal fun LabelledCard(
+    name: String,
+    image: String?,
+    onClick: () -> Unit,
+    modifier: Modifier = Modifier
+) {
     FocusSurface(onClick, modifier.size(176.dp, 99.dp)) {
         TitleImage(image, Modifier.fillMaxSize())
         Text(

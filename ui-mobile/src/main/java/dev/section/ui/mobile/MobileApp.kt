@@ -149,7 +149,12 @@ private fun Screens(
                 title,
                 kind,
                 koinViewModel<BrowseViewModel>(key = "titles $language") { parametersOf(language) },
-                koinViewModel<GenresViewModel>(key = "genres $language") { parametersOf(kind, language) },
+                koinViewModel<GenresViewModel>(key = "genres $language") {
+                    parametersOf(
+                        kind,
+                        language
+                    )
+                },
                 profile,
                 openAccount,
                 openSearch,
@@ -209,10 +214,23 @@ private fun Screens(
             entry<Route.Search> {
                 if (profile != null) {
                     SearchPage(
-                        koinViewModel<BrowseViewModel>(key = "titles $language") { parametersOf(language) },
-                        koinViewModel<PeopleViewModel>(key = "people $language") { parametersOf(language) },
+                        koinViewModel<BrowseViewModel>(key = "titles $language") {
+                            parametersOf(
+                                language
+                            )
+                        },
+                        koinViewModel<PeopleViewModel>(key = "people $language") {
+                            parametersOf(
+                                language
+                            )
+                        },
                         genres = { kind ->
-                            koinViewModel<GenresViewModel>(key = "$kind $language") { parametersOf(kind, language) }
+                            koinViewModel<GenresViewModel>(key = "$kind $language") {
+                                parametersOf(
+                                    kind,
+                                    language
+                                )
+                            }
                         },
                         profile.recentSearches,
                         model::updateSelected,
@@ -223,16 +241,32 @@ private fun Screens(
             }
             entry<Route.MyLists> {
                 if (profile != null) {
-                    MyListsPage(profile.lists, model::updateSelected, navigator::open, onBack = navigator::back)
+                    MyListsPage(
+                        profile.lists,
+                        model::updateSelected,
+                        navigator::open,
+                        onBack = navigator::back
+                    )
                 }
             }
             entry<Route.MyList> { (id) ->
-                if (profile != null) MyListPage(id, profile, model::updateSelected, navigator::open, onBack = navigator::back)
+                if (profile != null) MyListPage(
+                    id,
+                    profile,
+                    model::updateSelected,
+                    navigator::open,
+                    onBack = navigator::back
+                )
             }
             entry<Route.Details> { (title) ->
                 if (profile != null) {
                     TitlePage(
-                        koinViewModel<TitleViewModel>(key = language) { parametersOf(title, language) },
+                        koinViewModel<TitleViewModel>(key = language) {
+                            parametersOf(
+                                title,
+                                language
+                            )
+                        },
                         title,
                         profile,
                         model::updateSelected,
@@ -243,7 +277,12 @@ private fun Screens(
             }
             entry<Route.Person> { person ->
                 PersonPage(
-                    koinViewModel<PersonViewModel>(key = language) { parametersOf(person.id, language) },
+                    koinViewModel<PersonViewModel>(key = language) {
+                        parametersOf(
+                            person.id,
+                            language
+                        )
+                    },
                     person,
                     profile?.appearance?.postersPerRow ?: 3,
                     navigator::open,

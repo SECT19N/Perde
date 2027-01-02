@@ -44,7 +44,8 @@ internal fun TitlesPage(
     LaunchedEffect(genreId, sort) { model.show(TitleList.All(kind, genreId, sort)) }
     Column {
         PageHeader(name) {
-            val found = (genres as? Load.Ready)?.value.orEmpty().map { Choice(it.genre.id, it.genre.name) }
+            val found =
+                (genres as? Load.Ready)?.value.orEmpty().map { Choice(it.genre.id, it.genre.name) }
             Picker(
                 stringResource(R.string.genre),
                 listOf(Choice(null, stringResource(R.string.all_genres))) + found,

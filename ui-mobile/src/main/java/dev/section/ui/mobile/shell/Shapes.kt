@@ -15,7 +15,12 @@ internal fun listShape(index: Int, count: Int): RoundedCornerShape {
  *
  * @param below whether the grid continues something above it.
  */
-internal fun gridShape(index: Int, count: Int, columns: Int, below: Boolean = false): RoundedCornerShape {
+internal fun gridShape(
+    index: Int,
+    count: Int,
+    columns: Int,
+    below: Boolean = false
+): RoundedCornerShape {
     val first = index % columns == 0
     val last = index % columns == columns - 1 || index == count - 1
     val top = index < columns && !below

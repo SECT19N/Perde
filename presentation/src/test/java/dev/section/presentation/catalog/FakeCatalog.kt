@@ -31,7 +31,9 @@ internal class FakeCatalog(
     override suspend fun genres(kind: TitleKind, language: String): List<GenreCard>? = null
     override suspend fun people(query: String, language: String): List<CastMember>? = null
     override suspend fun details(title: Title, language: String): TitleDetails? = null
-    override suspend fun episodes(series: Title, season: Int, language: String): List<Episode>? = null
+    override suspend fun episodes(series: Title, season: Int, language: String): List<Episode>? =
+        null
+
     override suspend fun person(id: Int, language: String): Person? = null
 }
 

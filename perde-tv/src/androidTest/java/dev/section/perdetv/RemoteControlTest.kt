@@ -114,7 +114,9 @@ class RemoteControlTest {
 
     private fun assertFocused(label: String, window: SemanticsMatcher = isRoot()) =
         compose.waitUntilExactlyOneExists(
-            isFocused() and (hasText(label) or hasContentDescription(label)) and hasAnyAncestor(window),
+            isFocused() and (hasText(label) or hasContentDescription(label)) and hasAnyAncestor(
+                window
+            ),
             5_000,
         )
 }

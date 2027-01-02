@@ -23,7 +23,13 @@ class FakeCatalog : CatalogRepository {
         List(10) { Title("$row $it".hashCode(), TitleKind.Movie, "$row $it") }
 
     override suspend fun home(language: String) =
-        HomeTitles(titles("Featured"), titles("Show"), titles("Action"), titles("Comedy"), titles("Thriller"))
+        HomeTitles(
+            titles("Featured"),
+            titles("Show"),
+            titles("Action"),
+            titles("Comedy"),
+            titles("Thriller")
+        )
 
     override suspend fun titles(list: TitleList, page: Int, language: String) =
         TitlesPage(titles("Movie"), isLast = true)
@@ -31,12 +37,15 @@ class FakeCatalog : CatalogRepository {
     override suspend fun genres(kind: TitleKind, language: String) = emptyList<GenreCard>()
     override suspend fun people(query: String, language: String) = emptyList<CastMember>()
     override suspend fun details(title: Title, language: String): TitleDetails? = null
-    override suspend fun episodes(series: Title, season: Int, language: String): List<Episode>? = null
+    override suspend fun episodes(series: Title, season: Int, language: String): List<Episode>? =
+        null
+
     override suspend fun person(id: Int, language: String): Person? = null
 }
 
 class FakeProfiles : ProfileRepository {
-    override val profiles = MutableStateFlow<Profiles?>(Profiles(listOf(Profile("1", "Dana", "en"))))
+    override val profiles =
+        MutableStateFlow<Profiles?>(Profiles(listOf(Profile("1", "Dana", "en"))))
 
     override fun update(change: (Profiles) -> Profiles) = profiles.update { it?.let(change) }
 }

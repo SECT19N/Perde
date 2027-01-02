@@ -71,7 +71,7 @@ internal fun ListsPage(
             Picker(
                 stringResource(R.string.my_lists),
                 listOf(Choice(null, stringResource(R.string.all_lists))) +
-                    profile.lists.map { Choice(it.id, it.label) },
+                        profile.lists.map { Choice(it.id, it.label) },
                 list?.id,
                 onSelect = { id = it },
             )

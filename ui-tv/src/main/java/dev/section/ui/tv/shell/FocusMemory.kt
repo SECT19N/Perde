@@ -17,11 +17,19 @@ internal class FocusMemory(var key: String? = null) {
 
 @Composable
 internal fun rememberFocusMemory(): FocusMemory =
-    rememberSaveable(saver = Saver({ it.key.orEmpty() }, { FocusMemory(it.ifEmpty { null }) })) { FocusMemory() }
+    rememberSaveable(
+        saver = Saver(
+            { it.key.orEmpty() },
+            { FocusMemory(it.ifEmpty { null }) })
+    ) { FocusMemory() }
 
 /** @param isFirst whether this control gets focus the first time the page is shown. */
 @Composable
-internal fun Modifier.remembered(memory: FocusMemory, key: String, isFirst: Boolean = false): Modifier {
+internal fun Modifier.remembered(
+    memory: FocusMemory,
+    key: String,
+    isFirst: Boolean = false
+): Modifier {
     val requester = remember { FocusRequester() }
     LaunchedEffect(memory, key, isFirst) {
         if (!memory.isRestored && (memory.key == key || (memory.key == null && isFirst))) {

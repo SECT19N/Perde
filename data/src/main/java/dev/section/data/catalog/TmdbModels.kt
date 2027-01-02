@@ -245,10 +245,13 @@ internal fun TmdbFoundPerson.toCastMember() = CastMember(
 internal fun List<TmdbGenre>.toCards(kind: TitleKind, titles: List<TmdbTitle>): List<GenreCard> {
     val used = mutableSetOf<Int>()
     return map { genre ->
-        val matches = titles.filter { genre.id in it.genreIds && it.backdropPath != null && !it.adult && !it.softcore }
+        val matches =
+            titles.filter { genre.id in it.genreIds && it.backdropPath != null && !it.adult && !it.softcore }
         val title = matches.find { it.id !in used } ?: matches.firstOrNull()
         title?.let { used += it.id }
-        GenreCard(TitleList.Genre(genre.id, kind, genre.name), title?.let { "$IMAGES/w780${it.backdropPath}" })
+        GenreCard(
+            TitleList.Genre(genre.id, kind, genre.name),
+            title?.let { "$IMAGES/w780${it.backdropPath}" })
     }
 }
 

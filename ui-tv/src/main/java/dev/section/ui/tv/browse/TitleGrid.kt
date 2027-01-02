@@ -29,7 +29,12 @@ import dev.section.ui.tv.shell.remembered
 
 /** Every title of [list]. */
 @Composable
-internal fun BrowsePage(model: BrowseViewModel, list: TitleList, name: String, onOpen: (TvRoute) -> Unit) {
+internal fun BrowsePage(
+    model: BrowseViewModel,
+    list: TitleList,
+    name: String,
+    onOpen: (TvRoute) -> Unit
+) {
     val titles by model.titles.collectAsState()
     LaunchedEffect(list) { model.show(list) }
     when (val load = titles) {

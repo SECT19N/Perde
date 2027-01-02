@@ -14,7 +14,6 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.material3.Button
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
@@ -29,7 +28,6 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
-import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
@@ -37,9 +35,6 @@ import dev.section.designsystem.PerdeRadius
 import dev.section.domain.profile.Profile
 import dev.section.domain.profile.SavedList
 import dev.section.ui.common.R
-import dev.section.ui.common.colorScheme
-import dev.section.ui.common.content
-import dev.section.ui.common.drawable
 import dev.section.ui.common.label
 import dev.section.ui.mobile.navigation.Route
 import dev.section.ui.mobile.shell.SectionRow
@@ -120,8 +115,15 @@ private fun Card(
             Modifier.padding(start = 14.dp, end = 14.dp, top = 9.dp, bottom = 11.dp),
             horizontalArrangement = Arrangement.spacedBy(8.dp),
         ) {
-            val style = MaterialTheme.typography.labelLarge.copy(fontSize = 15.sp, lineHeight = 20.sp)
-            Text(name, Modifier.weight(1f), style = style, maxLines = 1, overflow = TextOverflow.Ellipsis)
+            val style =
+                MaterialTheme.typography.labelLarge.copy(fontSize = 15.sp, lineHeight = 20.sp)
+            Text(
+                name,
+                Modifier.weight(1f),
+                style = style,
+                maxLines = 1,
+                overflow = TextOverflow.Ellipsis
+            )
             Text(count, color = colors.onSurfaceVariant, style = style)
         }
     }

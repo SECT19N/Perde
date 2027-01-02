@@ -40,7 +40,9 @@ class ProfilesTest {
         val saved = dana.save(dana.lists.first().toggle(movie))
         assertTrue(saved.hasSaved(movie.copy(rating = 8.0)))
         assertFalse(saved.hasSaved(series))
-        assertFalse(saved.save(saved.lists.first().toggle(movie.copy(rating = 8.0))).hasSaved(movie))
+        assertFalse(
+            saved.save(saved.lists.first().toggle(movie.copy(rating = 8.0))).hasSaved(movie)
+        )
     }
 
     @Test
@@ -53,7 +55,13 @@ class ProfilesTest {
 
     @Test
     fun `the last three searches are kept without repeats`() {
-        val searched = listOf("a", "b", "c", "a", "d").fold(dana) { profile, search -> profile.addSearch(search) }
+        val searched = listOf(
+            "a",
+            "b",
+            "c",
+            "a",
+            "d"
+        ).fold(dana) { profile, search -> profile.addSearch(search) }
         assertEquals(listOf("d", "a", "c"), searched.recentSearches)
     }
 }

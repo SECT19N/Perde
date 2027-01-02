@@ -74,7 +74,10 @@ internal fun ProfileEditor(
 ) {
     var draft by remember { mutableStateOf(profile) }
     Overlay(onDismiss, colors.background) {
-        Row(Modifier.padding(start = 64.dp, top = 27.dp), horizontalArrangement = Arrangement.spacedBy(64.dp)) {
+        Row(
+            Modifier.padding(start = 64.dp, top = 27.dp),
+            horizontalArrangement = Arrangement.spacedBy(64.dp)
+        ) {
             KeyGrid(
                 draft.name,
                 stringResource(R.string.name),
@@ -122,7 +125,10 @@ internal fun ProfileEditor(
                         )
                     }
                 }
-                Row(Modifier.padding(top = 12.dp), horizontalArrangement = Arrangement.spacedBy(16.dp)) {
+                Row(
+                    Modifier.padding(top = 12.dp),
+                    horizontalArrangement = Arrangement.spacedBy(16.dp)
+                ) {
                     TvButton(
                         saveLabel,
                         onClick = { onSave(draft.copy(name = draft.name.trim())) },

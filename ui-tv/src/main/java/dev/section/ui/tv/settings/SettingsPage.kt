@@ -67,9 +67,9 @@ internal fun SettingsPage(
     val profile = profiles.selected ?: return
     val save = { new: Profile -> onUpdate { it.save(new) } }
     val settings = profileSettings(profiles, onUpdate) +
-        playbackSettings(profile.playback) { save(profile.copy(playback = it)) } +
-        appearanceSettings(profile.appearance) { save(profile.copy(appearance = it)) } +
-        Setting(stringResource(R.string.whos_watching), profile.name, onProfiles)
+            playbackSettings(profile.playback) { save(profile.copy(playback = it)) } +
+            appearanceSettings(profile.appearance) { save(profile.copy(appearance = it)) } +
+            Setting(stringResource(R.string.whos_watching), profile.name, onProfiles)
     var opened by remember { mutableStateOf<Int?>(null) }
     opened?.let { settings[it].panel?.invoke { opened = null } }
     val memory = rememberFocusMemory()
@@ -92,7 +92,10 @@ internal fun SettingsPage(
                 stringResource(R.string.tmdb_notice),
                 Modifier.padding(end = 20.dp),
                 color = colors.onSurfaceVariant,
-                style = MaterialTheme.typography.bodyMedium.copy(fontSize = 12.sp, lineHeight = 18.sp),
+                style = MaterialTheme.typography.bodyMedium.copy(
+                    fontSize = 12.sp,
+                    lineHeight = 18.sp
+                ),
             )
         }
         ScrollWithMargin(80.dp) {
@@ -206,25 +209,40 @@ private fun playbackSettings(playback: Playback, onChange: (Playback) -> Unit): 
         },
         choiceSetting(
             stringResource(R.string.skip_button),
-            listOf(30, 60, 85, 90).map { Choice(it, stringResource(R.string.skip_seconds, it.toString())) },
+            listOf(30, 60, 85, 90).map {
+                Choice(
+                    it,
+                    stringResource(R.string.skip_seconds, it.toString())
+                )
+            },
             playback.skipButtonSeconds,
         ) { onChange(playback.copy(skipButtonSeconds = it)) },
     )
 }
 
 @Composable
-private fun appearanceSettings(appearance: Appearance, onChange: (Appearance) -> Unit): List<Setting> {
+private fun appearanceSettings(
+    appearance: Appearance,
+    onChange: (Appearance) -> Unit
+): List<Setting> {
     val colour = stringResource(R.string.colour)
     return listOf(
         Setting(colour, stringResource(appearance.palette.label)) { onDismiss ->
             var mixing by remember { mutableStateOf(false) }
             if (mixing) {
-                HuePanel(appearance.hue, onChange = { onChange(appearance.copy(hue = it)) }, onDismiss)
+                HuePanel(
+                    appearance.hue,
+                    onChange = { onChange(appearance.copy(hue = it)) },
+                    onDismiss
+                )
             } else {
                 ChoicePanel(
                     colour,
                     Palette.entries.map {
-                        Choice(it, stringResource(it.label)) { Swatch(appearance.copy(palette = it)) }
+                        Choice(
+                            it,
+                            stringResource(it.label)
+                        ) { Swatch(appearance.copy(palette = it)) }
                     },
                     appearance.palette,
                     onSelect = {
@@ -237,7 +255,12 @@ private fun appearanceSettings(appearance: Appearance, onChange: (Appearance) ->
         },
         choiceSetting(
             stringResource(R.string.style),
-            appearance.styles.map { Choice(it, stringResource(it.label)) { Swatch(appearance.withStyle(it)) } },
+            appearance.styles.map {
+                Choice(
+                    it,
+                    stringResource(it.label)
+                ) { Swatch(appearance.withStyle(it)) }
+            },
             appearance.style,
         ) { onChange(appearance.withStyle(it)) },
         choiceSetting(
@@ -287,4 +310,7 @@ private fun <T> choiceSetting(
 /** A setting that is on or off. */
 @Composable
 private fun switchSetting(label: String, isOn: Boolean, onChange: (Boolean) -> Unit) =
-    Setting(label, stringResource(if (isOn) R.string.on else R.string.off), onClick = { onChange(!isOn) })
+    Setting(
+        label,
+        stringResource(if (isOn) R.string.on else R.string.off),
+        onClick = { onChange(!isOn) })

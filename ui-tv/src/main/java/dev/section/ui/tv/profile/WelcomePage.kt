@@ -58,14 +58,21 @@ internal fun WelcomePage(appName: String, titles: List<Title>, onCreate: (Profil
             Text(
                 stringResource(R.string.welcome_tagline),
                 Modifier.padding(bottom = 14.dp),
-                style = MaterialTheme.typography.bodyLarge.copy(fontSize = 20.sp, lineHeight = 30.sp),
+                style = MaterialTheme.typography.bodyLarge.copy(
+                    fontSize = 20.sp,
+                    lineHeight = 30.sp
+                ),
             )
             Languages.forEach { language ->
                 val isCurrent = language.value == current
                 FocusSurface(
                     onClick = {
                         creating = true
-                        AppCompatDelegate.setApplicationLocales(LocaleListCompat.forLanguageTags(language.value))
+                        AppCompatDelegate.setApplicationLocales(
+                            LocaleListCompat.forLanguageTags(
+                                language.value
+                            )
+                        )
                     },
                     (if (isCurrent) Modifier.focusedAtStart() else Modifier)
                         .fillMaxWidth()
@@ -80,7 +87,10 @@ internal fun WelcomePage(appName: String, titles: List<Title>, onCreate: (Profil
                         Modifier
                             .align(Alignment.CenterStart)
                             .padding(horizontal = 26.dp),
-                        style = MaterialTheme.typography.labelLarge.copy(fontSize = 20.sp, fontFamily = language.font),
+                        style = MaterialTheme.typography.labelLarge.copy(
+                            fontSize = 20.sp,
+                            fontFamily = language.font
+                        ),
                     )
                 }
             }

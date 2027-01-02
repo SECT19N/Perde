@@ -46,7 +46,11 @@ import dev.section.designsystem.R as DesignR
 
 /** Asks who is watching. */
 @Composable
-internal fun ProfilesPage(profiles: Profiles, onSelect: (String) -> Unit, onAdd: (Profile) -> Unit) {
+internal fun ProfilesPage(
+    profiles: Profiles,
+    onSelect: (String) -> Unit,
+    onAdd: (Profile) -> Unit
+) {
     var adding by remember { mutableStateOf(false) }
     if (adding) {
         NewProfileEditor(

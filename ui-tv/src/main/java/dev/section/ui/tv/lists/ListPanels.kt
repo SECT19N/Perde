@@ -51,7 +51,10 @@ internal fun SavePanel(
                     )
                 }
                 item {
-                    PanelRow(stringResource(R.string.new_list), isSelected = false, onClick = { creating = true })
+                    PanelRow(
+                        stringResource(R.string.new_list),
+                        isSelected = false,
+                        onClick = { creating = true })
                 }
             }
         }
@@ -109,7 +112,13 @@ internal fun EditListPanel(
                 )
             }
             if (onDelete != null) {
-                item { PanelRow(stringResource(R.string.delete_list), isSelected = false, onDelete) }
+                item {
+                    PanelRow(
+                        stringResource(R.string.delete_list),
+                        isSelected = false,
+                        onDelete
+                    )
+                }
             }
         }
     }

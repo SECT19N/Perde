@@ -71,7 +71,11 @@ private fun PersonRows(route: TvRoute.Person, person: Person, onOpen: (TvRoute) 
                     PosterCard(
                         title,
                         onClick = { onOpen(TvRoute.Details(title)) },
-                        Modifier.remembered(memory, "title ${title.id}", isFirst = i == 0 && person.biography.isEmpty()),
+                        Modifier.remembered(
+                            memory,
+                            "title ${title.id}",
+                            isFirst = i == 0 && person.biography.isEmpty()
+                        ),
                     )
                 }
             }

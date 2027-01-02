@@ -11,7 +11,13 @@ class AppEntryTest {
     @Test
     fun `everything that is injected is provided`() {
         tvEntry.verify(
-            extraTypes = listOf(Boolean::class, Int::class, String::class, Title::class, TitleKind::class),
+            extraTypes = listOf(
+                Boolean::class,
+                Int::class,
+                String::class,
+                Title::class,
+                TitleKind::class
+            ),
         )
     }
 }

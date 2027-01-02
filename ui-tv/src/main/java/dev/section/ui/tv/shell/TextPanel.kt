@@ -38,7 +38,11 @@ internal fun TextPanel(title: String, text: String, onDismiss: () -> Unit) {
                         Key.DirectionUp -> -step
                         else -> return@onKeyEvent false
                     }
-                    if (it.type == KeyEventType.KeyDown) scope.launch { scroll.animateScrollBy(distance) }
+                    if (it.type == KeyEventType.KeyDown) scope.launch {
+                        scroll.animateScrollBy(
+                            distance
+                        )
+                    }
                     true
                 }
                 .focusable()

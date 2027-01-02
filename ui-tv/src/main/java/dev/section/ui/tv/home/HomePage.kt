@@ -105,7 +105,13 @@ private fun HomeRows(titles: HomeTitles, lists: List<SavedList>, onOpen: (TvRout
         AnimatedVisibility(focusedRow == 0, enter = fadeIn(), exit = fadeOut()) {
             shown?.let { Featured(it) }
         }
-        FocusColumn(rows, focusedRow, onFocusRow = { focusedRow = it }, firstTop = 354.dp, top = 40.dp)
+        FocusColumn(
+            rows,
+            focusedRow,
+            onFocusRow = { focusedRow = it },
+            firstTop = 354.dp,
+            top = 40.dp
+        )
     }
 }
 

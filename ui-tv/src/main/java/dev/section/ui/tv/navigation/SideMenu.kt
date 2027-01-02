@@ -32,7 +32,6 @@ import androidx.tv.material3.Icon
 import androidx.tv.material3.MaterialTheme
 import androidx.tv.material3.Text
 import dev.section.domain.profile.Profile
-import dev.section.ui.common.R
 import dev.section.ui.tv.shell.FocusSurface
 import dev.section.ui.tv.shell.ProfileBadge
 import dev.section.ui.tv.theme.colors
@@ -58,7 +57,13 @@ internal fun SideMenu(
             .focusGroup(),
         verticalArrangement = Arrangement.spacedBy(6.dp),
     ) {
-        MenuRow(profile.name, isOpen, isSelected = false, onProfiles, Modifier.padding(bottom = 6.dp)) {
+        MenuRow(
+            profile.name,
+            isOpen,
+            isSelected = false,
+            onProfiles,
+            Modifier.padding(bottom = 6.dp)
+        ) {
             ProfileBadge(profile, 36.dp)
         }
         MenuItem.entries.forEach { item ->

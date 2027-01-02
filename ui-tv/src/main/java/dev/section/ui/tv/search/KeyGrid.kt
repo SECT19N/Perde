@@ -86,10 +86,27 @@ internal fun KeyGrid(
                 .height(keyHeight)
             val color = colors.surfaceContainerHigh
             if (ownLetters != Latin) {
-                Key(if (isLatin) ownLetters.take(3) else "abc", onClick = { isLatin = !isLatin }, wide, color)
+                Key(
+                    if (isLatin) ownLetters.take(3) else "abc",
+                    onClick = { isLatin = !isLatin },
+                    wide,
+                    color
+                )
             }
-            Key("␣", onClick = { if (text.isNotEmpty()) onChange("$text ") }, wide, color, stringResource(R.string.space))
-            Key("⌫", onClick = { onChange(text.dropLast(1)) }, wide, color, stringResource(R.string.delete))
+            Key(
+                "␣",
+                onClick = { if (text.isNotEmpty()) onChange("$text ") },
+                wide,
+                color,
+                stringResource(R.string.space)
+            )
+            Key(
+                "⌫",
+                onClick = { onChange(text.dropLast(1)) },
+                wide,
+                color,
+                stringResource(R.string.delete)
+            )
             Key(stringResource(R.string.clear), onClick = { onChange("") }, wide, color)
         }
     }

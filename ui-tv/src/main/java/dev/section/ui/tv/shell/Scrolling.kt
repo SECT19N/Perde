@@ -23,7 +23,8 @@ internal fun ScrollWithMargin(margin: Dp, content: @Composable () -> Unit) =
 
 /** Doesn't scroll when focus moves. */
 @Composable
-internal fun KeepScroll(content: @Composable () -> Unit) = ScrollBy(0.dp, content) { _, _, _, _ -> 0f }
+internal fun KeepScroll(content: @Composable () -> Unit) =
+    ScrollBy(0.dp, content) { _, _, _, _ -> 0f }
 
 @OptIn(ExperimentalFoundationApi::class)
 @Composable

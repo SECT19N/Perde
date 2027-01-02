@@ -27,14 +27,11 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
-import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import dev.section.domain.profile.Profile
 import dev.section.domain.profile.SavedList
 import dev.section.ui.common.R
-import dev.section.ui.common.colorScheme
-import dev.section.ui.common.drawable
 import dev.section.ui.common.label
 import dev.section.ui.mobile.navigation.Route
 import dev.section.ui.mobile.shell.DetailPage
@@ -179,7 +176,10 @@ private fun EmptyList(onSearch: () -> Unit) {
             style = MaterialTheme.typography.bodyLarge.copy(fontSize = 18.sp),
         )
         Button(onSearch, Modifier.height(56.dp)) {
-            Text(stringResource(R.string.search), style = MaterialTheme.typography.labelLarge.copy(fontSize = 16.sp))
+            Text(
+                stringResource(R.string.search),
+                style = MaterialTheme.typography.labelLarge.copy(fontSize = 16.sp)
+            )
         }
     }
 }

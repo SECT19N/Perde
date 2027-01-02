@@ -97,7 +97,12 @@ internal fun SearchPage(
             LazyVerticalGrid(
                 GridCells.Fixed(Columns),
                 Modifier.weight(1f),
-                contentPadding = PaddingValues(start = 8.dp, end = 40.dp, top = 35.dp, bottom = 48.dp),
+                contentPadding = PaddingValues(
+                    start = 8.dp,
+                    end = 40.dp,
+                    top = 35.dp,
+                    bottom = 48.dp
+                ),
                 horizontalArrangement = Arrangement.spacedBy(14.dp),
                 verticalArrangement = Arrangement.spacedBy(18.dp),
             ) {
@@ -111,11 +116,20 @@ internal fun SearchPage(
                         Load.Failed -> wide { Retry(genresModel::load) }
                         is Load.Ready -> {
                             wide { Heading(stringResource(R.string.browse_by_category)) }
-                            itemsIndexed(load.value, span = { _, _ -> GridItemSpan(Columns / 2) }) { _, card ->
+                            itemsIndexed(
+                                load.value,
+                                span = { _, _ -> GridItemSpan(Columns / 2) }) { _, card ->
                                 LabelledCard(
                                     card.genre.name,
                                     card.image,
-                                    onClick = { onOpen(TvRoute.Browse(card.genre, card.genre.name)) },
+                                    onClick = {
+                                        onOpen(
+                                            TvRoute.Browse(
+                                                card.genre,
+                                                card.genre.name
+                                            )
+                                        )
+                                    },
                                     Modifier
                                         .remembered(memory, "genre ${card.genre.id}")
                                         .fillMaxWidth(),
@@ -130,7 +144,12 @@ internal fun SearchPage(
                             NamedPoster(
                                 person.name,
                                 person.photo,
-                                onClick = { openResult(person.name, TvRoute.Person(person.id, person.name, person.photo)) },
+                                onClick = {
+                                    openResult(
+                                        person.name,
+                                        TvRoute.Person(person.id, person.name, person.photo)
+                                    )
+                                },
                                 Modifier.remembered(memory, "person ${person.id}"),
                                 height = 130.dp,
                             )

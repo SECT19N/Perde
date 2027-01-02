@@ -33,7 +33,10 @@ internal fun NamePage(
 ) {
     var draft by rememberSaveable { mutableStateOf(name) }
     Overlay(onDismiss, colors.background) {
-        Row(Modifier.padding(start = 132.dp, top = 27.dp), horizontalArrangement = Arrangement.spacedBy(60.dp)) {
+        Row(
+            Modifier.padding(start = 132.dp, top = 27.dp),
+            horizontalArrangement = Arrangement.spacedBy(60.dp)
+        ) {
             KeyGrid(
                 draft,
                 stringResource(R.string.list_name),
@@ -42,7 +45,11 @@ internal fun NamePage(
             )
             Column(Modifier.width(360.dp), verticalArrangement = Arrangement.spacedBy(28.dp)) {
                 Text(title, style = MaterialTheme.typography.headlineLarge)
-                TvButton(saveLabel, onClick = { onSave(draft.trim()) }, enabled = draft.isNotBlank())
+                TvButton(
+                    saveLabel,
+                    onClick = { onSave(draft.trim()) },
+                    enabled = draft.isNotBlank()
+                )
             }
         }
     }

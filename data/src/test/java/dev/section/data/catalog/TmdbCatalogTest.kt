@@ -168,7 +168,14 @@ class TmdbCatalogTest {
         assertFalse(page.isLast)
         assertTrue(catalog.titles(list, 2, "en")!!.isLast)
         assertEquals(
-            listOf(CastMember(9, "Zendaya", "Dune, Euphoria", "https://image.tmdb.org/t/p/h632/z.jpg")),
+            listOf(
+                CastMember(
+                    9,
+                    "Zendaya",
+                    "Dune, Euphoria",
+                    "https://image.tmdb.org/t/p/h632/z.jpg"
+                )
+            ),
             catalog.people("z", "en"),
         )
     }
@@ -180,8 +187,14 @@ class TmdbCatalogTest {
             "discover/tv" to """{"results":[{"id":5,"genre_ids":[1,2],"backdrop_path":"/a.jpg"},
                 {"id":6,"genre_ids":[2],"backdrop_path":"/b.jpg"}]}""",
         ).genres(TitleKind.Series, "en")
+
         fun card(id: Int, name: String, image: String?) =
-            GenreCard(TitleList.Genre(id, TitleKind.Series, name), image?.let { "https://image.tmdb.org/t/p/w780/$it.jpg" })
-        assertEquals(listOf(card(1, "Drama", "a"), card(2, "Crime", "b"), card(3, "News", null)), genres)
+            GenreCard(
+                TitleList.Genre(id, TitleKind.Series, name),
+                image?.let { "https://image.tmdb.org/t/p/w780/$it.jpg" })
+        assertEquals(
+            listOf(card(1, "Drama", "a"), card(2, "Crime", "b"), card(3, "News", null)),
+            genres
+        )
     }
 }

@@ -59,7 +59,11 @@ internal fun Facts(title: Title, details: TitleDetails? = null, modifier: Modifi
             )
         }
         details?.minutes?.let {
-            Text(stringResource(R.string.minutes, it.toString()), color = colors.onSurfaceVariant, style = style)
+            Text(
+                stringResource(R.string.minutes, it.toString()),
+                color = colors.onSurfaceVariant,
+                style = style
+            )
         }
     }
 }

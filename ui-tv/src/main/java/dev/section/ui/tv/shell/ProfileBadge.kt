@@ -35,7 +35,10 @@ internal fun ProfileBadge(profile: Profile, size: Dp, modifier: Modifier = Modif
                 .padding(top = size / 20)
                 .clearAndSetSemantics {},
             color = profile.colour.content,
-            style = MaterialTheme.typography.displayLarge.copy(fontSize = fontSize, lineHeight = fontSize),
+            style = MaterialTheme.typography.displayLarge.copy(
+                fontSize = fontSize,
+                lineHeight = fontSize
+            ),
         )
     }
 }

@@ -73,7 +73,13 @@ internal fun TitlePage(
             if (load == Load.Failed) add { Retry(model::load) }
             season?.let { number ->
                 add {
-                    EpisodeRow(number, details?.seasons.orEmpty(), episodes, memory, model::selectSeason)
+                    EpisodeRow(
+                        number,
+                        details?.seasons.orEmpty(),
+                        episodes,
+                        memory,
+                        model::selectSeason
+                    )
                 }
             }
             if (details != null) addAll(titleRows(title, details, memory, onOpen))
@@ -91,7 +97,13 @@ internal fun TitlePage(
                     .graphicsLayer { alpha = imageAlpha }
                     .fadedEdges(start = 0.78f, bottom = 0.45f),
             )
-            FocusColumn(rows, focusedRow, onFocusRow = { focusedRow = it }, firstTop = 30.dp, top = 250.dp)
+            FocusColumn(
+                rows,
+                focusedRow,
+                onFocusRow = { focusedRow = it },
+                firstTop = 30.dp,
+                top = 250.dp
+            )
         }
     }
 }

@@ -51,7 +51,12 @@ internal fun FocusSurface(
         Border(
             BorderStroke(3.dp, colors.primary),
             inset = 5.5.dp,
-            shape = RoundedCornerShape(top + 5.5.dp, top + 5.5.dp, bottom + 5.5.dp, bottom + 5.5.dp),
+            shape = RoundedCornerShape(
+                top + 5.5.dp,
+                top + 5.5.dp,
+                bottom + 5.5.dp,
+                bottom + 5.5.dp
+            ),
         )
     } else {
         Border.None
@@ -72,7 +77,10 @@ internal fun FocusSurface(
             disabledContentColor = colors.onSurfaceVariant,
         ),
         scale = ClickableSurfaceDefaults.scale(focusedScale = 1f),
-        border = ClickableSurfaceDefaults.border(focusedBorder = outline, focusedDisabledBorder = outline),
+        border = ClickableSurfaceDefaults.border(
+            focusedBorder = outline,
+            focusedDisabledBorder = outline
+        ),
         interactionSource = interactionSource,
         content = content,
     )

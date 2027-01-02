@@ -110,7 +110,13 @@ internal fun TitlePage(
                         Load.Failed -> item { LoadFailed(model::load) }
                         is Load.Ready -> with(details.value) {
                             season?.let { episodeList(it, seasons, episodes, model::selectSeason) }
-                            if (cast.isNotEmpty()) item { CastRow(stringResource(R.string.cast), cast, onOpen) }
+                            if (cast.isNotEmpty()) item {
+                                CastRow(
+                                    stringResource(R.string.cast),
+                                    cast,
+                                    onOpen
+                                )
+                            }
                             if (videos.isNotEmpty()) item { VideoRow(videos) }
                             if (photos.isNotEmpty()) item { PhotoRow(photos) }
                             series?.let { item { SeriesCard(it, onOpen) } }

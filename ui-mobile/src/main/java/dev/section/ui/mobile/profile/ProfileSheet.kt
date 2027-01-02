@@ -101,7 +101,10 @@ private fun ProfileSheet(
                 .padding(bottom = 18.dp),
             size = 104.dp,
         )
-        NameField(stringResource(R.string.name), draft.name, onChange = { draft = draft.copy(name = it) })
+        NameField(
+            stringResource(R.string.name),
+            draft.name,
+            onChange = { draft = draft.copy(name = it) })
         OptionRow(
             ProfileShape.entries,
             selected = draft.shape,

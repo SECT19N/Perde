@@ -116,7 +116,10 @@ internal fun EpisodeRow(
         when (episodes) {
             Load.Loading -> Unit
             Load.Failed -> item {
-                TextCard(stringResource(R.string.load_failed), retry, onClick = { onSelectSeason(season) })
+                TextCard(
+                    stringResource(R.string.load_failed),
+                    retry,
+                    onClick = { onSelectSeason(season) })
             }
 
             is Load.Ready -> itemsIndexed(episodes.value) { _, episode ->
@@ -273,7 +276,12 @@ private fun DetailsRow(
         }
         itemsIndexed(links) { i, (name, url) ->
             if (url != null) {
-                TextCard(name, url, onClick = { openLink(url) }, Modifier.remembered(memory, "link $i"))
+                TextCard(
+                    name,
+                    url,
+                    onClick = { openLink(url) },
+                    Modifier.remembered(memory, "link $i")
+                )
             }
         }
     }

@@ -25,7 +25,6 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.BasicTextField
 import androidx.compose.foundation.text.KeyboardActions
 import androidx.compose.foundation.text.KeyboardOptions
-import androidx.compose.material3.Button
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
@@ -65,9 +64,6 @@ import dev.section.presentation.catalog.GenresViewModel
 import dev.section.presentation.catalog.Load
 import dev.section.presentation.catalog.PeopleViewModel
 import dev.section.ui.common.R
-import dev.section.ui.common.colorScheme
-import dev.section.ui.common.drawable
-import dev.section.ui.common.label
 import dev.section.ui.mobile.navigation.Route
 import dev.section.ui.mobile.shell.LoadFailed
 import dev.section.ui.mobile.shell.TitleImage
@@ -158,7 +154,9 @@ internal fun SearchPage(
                     }
                 }
             }
-            item { Spacer(Modifier.navigationBarsPadding().height(16.dp)) }
+            item { Spacer(Modifier
+                .navigationBarsPadding()
+                .height(16.dp)) }
         }
     }
 }
@@ -201,7 +199,12 @@ private fun SearchField(text: String, onChange: (String) -> Unit, onBack: () -> 
             cursorBrush = SolidColor(colors.primary),
             decorationBox = { field ->
                 Box(contentAlignment = Alignment.CenterStart) {
-                    if (text.isEmpty()) Text(hint, color = colors.onSurfaceVariant, style = style, maxLines = 1)
+                    if (text.isEmpty()) Text(
+                        hint,
+                        color = colors.onSurfaceVariant,
+                        style = style,
+                        maxLines = 1
+                    )
                     field()
                 }
             },
@@ -236,7 +239,10 @@ private fun KindButtons(selected: TitleKind?, onSelect: (TitleKind?) -> Unit) {
                     .height(48.dp)
                     .clip(RoundedCornerShape(radius))
                     .background(if (isSelected) colors.primary else colors.surfaceContainerHigh)
-                    .toggleable(isSelected, role = Role.Checkbox) { onSelect(kind.takeIf { _ -> it }) }
+                    .toggleable(
+                        isSelected,
+                        role = Role.Checkbox
+                    ) { onSelect(kind.takeIf { _ -> it }) }
                     .padding(horizontal = 22.dp),
                 contentAlignment = Alignment.Center,
             ) {
@@ -324,7 +330,10 @@ private fun LazyListScope.genreGrid(cards: List<GenreCard>, onOpen: (Route) -> U
                             .padding(10.dp)
                             .background(MaterialTheme.colorScheme.background, CircleShape)
                             .padding(start = 14.dp, end = 14.dp, top = 4.dp, bottom = 2.dp),
-                        style = MaterialTheme.typography.titleLarge.copy(fontSize = 19.sp, lineHeight = 28.sp),
+                        style = MaterialTheme.typography.titleLarge.copy(
+                            fontSize = 19.sp,
+                            lineHeight = 28.sp
+                        ),
                         maxLines = 1,
                         overflow = TextOverflow.Ellipsis,
                     )
@@ -356,11 +365,22 @@ private fun Result(title: Title, shape: RoundedCornerShape, onClick: () -> Unit)
                 .clip(RoundedCornerShape(18.dp)),
         )
         Column(Modifier.weight(1f)) {
-            Text(title.name, style = MaterialTheme.typography.labelLarge.copy(fontSize = 17.sp, lineHeight = 24.sp))
-            val kind = stringResource(if (title.kind == TitleKind.Movie) R.string.movie else R.string.one_series)
+            Text(
+                title.name,
+                style = MaterialTheme.typography.labelLarge.copy(
+                    fontSize = 17.sp,
+                    lineHeight = 24.sp
+                )
+            )
+            val kind =
+                stringResource(if (title.kind == TitleKind.Movie) R.string.movie else R.string.one_series)
             Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
                 listOfNotNull(kind, title.year).forEach {
-                    Text(it, color = colors.onSurfaceVariant, style = MaterialTheme.typography.bodyLarge)
+                    Text(
+                        it,
+                        color = colors.onSurfaceVariant,
+                        style = MaterialTheme.typography.bodyLarge
+                    )
                 }
             }
         }

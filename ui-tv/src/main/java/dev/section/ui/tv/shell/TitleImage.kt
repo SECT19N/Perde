@@ -9,7 +9,11 @@ import dev.section.ui.tv.theme.colors
 
 /** An image from the internet that fills its space. */
 @Composable
-internal fun TitleImage(url: String?, modifier: Modifier = Modifier, contentDescription: String? = null) {
+internal fun TitleImage(
+    url: String?,
+    modifier: Modifier = Modifier,
+    contentDescription: String? = null
+) {
     AsyncImage(
         url,
         contentDescription,

@@ -93,7 +93,8 @@ fun TvApp(appName: String) {
 
 @Composable
 private fun TvContent(profiles: Profiles, model: ProfilesViewModel, appName: String) {
-    val stack = rememberNavBackStack(if (profiles.selected == null) TvRoute.Welcome else TvRoute.Home)
+    val stack =
+        rememberNavBackStack(if (profiles.selected == null) TvRoute.Welcome else TvRoute.Home)
     val navigator = remember(stack) { TvNavigator(stack) }
     var leaving by remember { mutableStateOf(false) }
     BackHandler(enabled = navigator.isAtRoot) { leaving = true }
@@ -138,7 +139,12 @@ private fun Pages(
                 name,
                 kind,
                 koinViewModel<BrowseViewModel>(key = "titles $language") { parametersOf(language) },
-                koinViewModel<GenresViewModel>(key = "genres $language") { parametersOf(kind, language) },
+                koinViewModel<GenresViewModel>(key = "genres $language") {
+                    parametersOf(
+                        kind,
+                        language
+                    )
+                },
                 navigator::open,
             )
         }
@@ -187,10 +193,23 @@ private fun Pages(
                 if (profile != null) {
                     Page(hasMenu = true) {
                         SearchPage(
-                            koinViewModel<BrowseViewModel>(key = "titles $language") { parametersOf(language) },
-                            koinViewModel<PeopleViewModel>(key = "people $language") { parametersOf(language) },
+                            koinViewModel<BrowseViewModel>(key = "titles $language") {
+                                parametersOf(
+                                    language
+                                )
+                            },
+                            koinViewModel<PeopleViewModel>(key = "people $language") {
+                                parametersOf(
+                                    language
+                                )
+                            },
                             genres = { kind ->
-                                koinViewModel<GenresViewModel>(key = "$kind $language") { parametersOf(kind, language) }
+                                koinViewModel<GenresViewModel>(key = "$kind $language") {
+                                    parametersOf(
+                                        kind,
+                                        language
+                                    )
+                                }
                             },
                             profile.recentSearches,
                             model::updateSelected,
@@ -210,25 +229,50 @@ private fun Pages(
                     }
                 }
             }
-            entry<TvRoute.Movies> { titlesPage(stringResource(R.string.tab_movies), TitleKind.Movie) }
-            entry<TvRoute.Series> { titlesPage(stringResource(R.string.tab_series), TitleKind.Series) }
+            entry<TvRoute.Movies> {
+                titlesPage(
+                    stringResource(R.string.tab_movies),
+                    TitleKind.Movie
+                )
+            }
+            entry<TvRoute.Series> {
+                titlesPage(
+                    stringResource(R.string.tab_series),
+                    TitleKind.Series
+                )
+            }
             entry<TvRoute.Live> { Page(hasMenu = true) { EmptyPage(stringResource(R.string.tab_live)) } }
             entry<TvRoute.Sports> { Page(hasMenu = true) { EmptyPage(stringResource(R.string.tab_sports)) } }
             entry<TvRoute.Lists> { (id) ->
                 if (profile != null) {
-                    Page(hasMenu = true) { ListsPage(id, profile, model::updateSelected, navigator::open) }
+                    Page(hasMenu = true) {
+                        ListsPage(
+                            id,
+                            profile,
+                            model::updateSelected,
+                            navigator::open
+                        )
+                    }
                 }
             }
             entry<TvRoute.Settings> {
                 Page(hasMenu = true) {
-                    SettingsPage(profiles, model::update, onProfiles = { navigator.open(TvRoute.Profiles) })
+                    SettingsPage(
+                        profiles,
+                        model::update,
+                        onProfiles = { navigator.open(TvRoute.Profiles) })
                 }
             }
             entry<TvRoute.Details> { (title) ->
                 if (profile != null) {
                     Page {
                         TitlePage(
-                            koinViewModel<TitleViewModel>(key = language) { parametersOf(title, language) },
+                            koinViewModel<TitleViewModel>(key = language) {
+                                parametersOf(
+                                    title,
+                                    language
+                                )
+                            },
                             title,
                             profile,
                             model::updateSelected,
@@ -240,7 +284,12 @@ private fun Pages(
             entry<TvRoute.Person> { person ->
                 Page {
                     PersonPage(
-                        koinViewModel<PersonViewModel>(key = language) { parametersOf(person.id, language) },
+                        koinViewModel<PersonViewModel>(key = language) {
+                            parametersOf(
+                                person.id,
+                                language
+                            )
+                        },
                         person,
                         navigator::open,
                     )

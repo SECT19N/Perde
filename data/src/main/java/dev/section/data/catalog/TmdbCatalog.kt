@@ -160,7 +160,11 @@ internal class TmdbCatalog(private val client: HttpClient) : CatalogRepository {
         val today = SimpleDateFormat("yyyy-MM-dd", Locale.ROOT).format(Date())
         return when (sort) {
             TitleSort.Popular -> arrayOf("sort_by" to "popularity.desc", "vote_count.gte" to "100")
-            TitleSort.TopRated -> arrayOf("sort_by" to "vote_average.desc", "vote_count.gte" to "500")
+            TitleSort.TopRated -> arrayOf(
+                "sort_by" to "vote_average.desc",
+                "vote_count.gte" to "500"
+            )
+
             TitleSort.Newest -> arrayOf(
                 "sort_by" to "$date.desc",
                 "$date.lte" to today,
@@ -188,7 +192,10 @@ internal class TmdbCatalog(private val client: HttpClient) : CatalogRepository {
     ): TitlesPage {
         val list = get<TmdbList<TmdbTitle>>(path, language, *parameters)
         val page = parameters.toMap()["page"]?.toInt() ?: 1
-        return TitlesPage(list.results.toTitles(kind), isLast = page >= minOf(list.totalPages, MAX_PAGES))
+        return TitlesPage(
+            list.results.toTitles(kind),
+            isLast = page >= minOf(list.totalPages, MAX_PAGES)
+        )
     }
 
     private suspend inline fun <reified T> get(

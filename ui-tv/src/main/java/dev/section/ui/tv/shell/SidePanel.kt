@@ -66,7 +66,11 @@ internal fun Overlay(
 
 /** A panel at the end of the screen. */
 @Composable
-internal fun SidePanel(title: String, onDismiss: () -> Unit, content: @Composable ColumnScope.() -> Unit) {
+internal fun SidePanel(
+    title: String,
+    onDismiss: () -> Unit,
+    content: @Composable ColumnScope.() -> Unit
+) {
     Overlay(onDismiss) {
         Column(
             Modifier
@@ -120,7 +124,9 @@ internal fun <T> ChoicePanel(
                         choice.label,
                         isSelected = choice.value == selected,
                         onClick = { onSelect(choice.value) },
-                        modifier = (if (i == start) Modifier.focusedAtStart() else Modifier).then(choice.modifier),
+                        modifier = (if (i == start) Modifier.focusedAtStart() else Modifier).then(
+                            choice.modifier
+                        ),
                         font = choice.font,
                         trailing = choice.trailing,
                     )
@@ -158,9 +164,16 @@ internal fun PanelRow(
             verticalAlignment = Alignment.CenterVertically,
         ) {
             val style = MaterialTheme.typography.labelMedium
-            Text(label, Modifier.weight(1f), style = style.copy(fontFamily = font ?: style.fontFamily))
+            Text(
+                label,
+                Modifier.weight(1f),
+                style = style.copy(fontFamily = font ?: style.fontFamily)
+            )
             trailing?.invoke()
-            if (isSelected) Icon(painterResource(DesignR.drawable.ic_check), contentDescription = null)
+            if (isSelected) Icon(
+                painterResource(DesignR.drawable.ic_check),
+                contentDescription = null
+            )
         }
     }
 }
