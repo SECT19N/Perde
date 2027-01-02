@@ -30,19 +30,18 @@ import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.intl.Locale
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
-import dev.section.domain.profile.Playback
 import dev.section.domain.profile.Profile
 import dev.section.domain.profile.ProfileColour
 import dev.section.domain.profile.ProfileShape
-import dev.section.ui.mobile.R
+import dev.section.ui.common.R
+import dev.section.ui.common.background
+import dev.section.ui.common.content
+import dev.section.ui.common.drawable
+import dev.section.ui.common.newProfile
 import dev.section.ui.mobile.shell.NameField
 import dev.section.ui.mobile.shell.PerdeSheet
 import dev.section.ui.mobile.shell.ProfileBadge
 import dev.section.ui.mobile.shell.SheetButton
-import dev.section.ui.mobile.shell.background
-import dev.section.ui.mobile.shell.content
-import dev.section.ui.mobile.shell.drawable
-import java.util.UUID
 import dev.section.designsystem.R as DesignR
 
 /**
@@ -54,14 +53,7 @@ import dev.section.designsystem.R as DesignR
 internal fun NewProfileSheet(count: Int, onCreate: (Profile) -> Unit, onDismiss: () -> Unit) {
     val language = Locale.current.language
     val draft = remember {
-        Profile(
-            id = UUID.randomUUID().toString(),
-            name = "",
-            language = language,
-            shape = ProfileShape.entries[count % ProfileShape.entries.size],
-            colour = ProfileColour.entries[(count + 3) % ProfileColour.entries.size],
-            playback = Playback(subtitles = language),
-        )
+        newProfile(count, language)
     }
     ProfileSheet(
         title = stringResource(R.string.add_profile),

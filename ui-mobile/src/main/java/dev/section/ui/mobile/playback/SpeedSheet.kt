@@ -23,15 +23,13 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import dev.section.ui.mobile.R
+import dev.section.ui.common.R
+import dev.section.ui.common.speedLabel
 import dev.section.ui.mobile.shell.PerdeSheet
 import dev.section.ui.mobile.shell.StepSlider
 
 private const val STEP = 5
 private val Presets = listOf(50, 100, 125, 150, 200)
-
-/** Formats a speed, such as 125 as "1.25x". */
-internal fun speedLabel(percent: Int) = "${(percent / 100f).toString().removeSuffix(".0")}x"
 
 /** Picks a speed from 0.25x to 3x. */
 @Composable

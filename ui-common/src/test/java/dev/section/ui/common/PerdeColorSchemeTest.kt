@@ -1,4 +1,4 @@
-package dev.section.ui.mobile.theme
+package dev.section.ui.common
 
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.toArgb

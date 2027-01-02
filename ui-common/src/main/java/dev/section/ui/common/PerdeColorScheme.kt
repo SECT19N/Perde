@@ -1,4 +1,4 @@
-package dev.section.ui.mobile.theme
+package dev.section.ui.common
 
 import androidx.compose.material3.ColorScheme
 import androidx.compose.material3.darkColorScheme
@@ -40,7 +40,7 @@ import kotlinx.coroutines.withContext
 import kotlin.math.cos
 import kotlin.math.sin
 
-internal fun hueColor(hue: Int) = Color(Hct.from(hue.toDouble(), 64.0, 58.0).toInt())
+fun hueColor(hue: Int) = Color(Hct.from(hue.toDouble(), 64.0, 58.0).toInt())
 
 /**
  * Returns the colours for [appearance], worked out in the background when it changes.
@@ -48,7 +48,7 @@ internal fun hueColor(hue: Int) = Color(Hct.from(hue.toDouble(), 64.0, 58.0).toI
  * @param initial shown until the first colours are ready. Without it, they are worked out right away.
  */
 @Composable
-internal fun rememberColorScheme(
+fun rememberColorScheme(
     appearance: Appearance,
     initial: ColorScheme? = null
 ): ColorScheme {
@@ -65,7 +65,7 @@ internal fun rememberColorScheme(
 }
 
 /** @param seed the colour to base the scheme on instead of the palette. */
-internal fun colorScheme(appearance: Appearance, seed: Color? = null): ColorScheme {
+fun colorScheme(appearance: Appearance, seed: Color? = null): ColorScheme {
     val dark = appearance.theme != Theme.Light
     val scheme = when {
         seed != null -> generatedScheme(appearance.style, seed, dark, appearance.contrast)

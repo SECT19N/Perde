@@ -1,14 +1,13 @@
-package dev.section.ui.mobile.theme
+package dev.section.ui.common
 
 import androidx.annotation.StringRes
 import dev.section.domain.profile.Contrast
 import dev.section.domain.profile.Palette
 import dev.section.domain.profile.PaletteStyle
 import dev.section.domain.profile.Theme
-import dev.section.ui.mobile.R
 
 @get:StringRes
-internal val Palette.label
+val Palette.label
     get() = when (this) {
         Palette.Perde -> R.string.palette_perde
         Palette.Rose -> R.string.rose
@@ -22,7 +21,7 @@ internal val Palette.label
     }
 
 @get:StringRes
-internal val PaletteStyle.label
+val PaletteStyle.label
     get() = when (this) {
         PaletteStyle.Original -> R.string.style_original
         PaletteStyle.TonalSpot -> R.string.style_tonal
@@ -37,7 +36,7 @@ internal val PaletteStyle.label
     }
 
 @get:StringRes
-internal val Contrast.label
+val Contrast.label
     get() = when (this) {
         Contrast.Standard -> R.string.contrast_standard
         Contrast.Medium -> R.string.contrast_medium
@@ -45,7 +44,7 @@ internal val Contrast.label
     }
 
 @get:StringRes
-internal val Theme.label
+val Theme.label
     get() = when (this) {
         Theme.Dark -> R.string.theme_dark
         Theme.Light -> R.string.theme_light

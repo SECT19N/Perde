@@ -44,7 +44,10 @@ import dev.section.domain.profile.Profile
 import dev.section.presentation.catalog.BrowseViewModel
 import dev.section.presentation.catalog.GenresViewModel
 import dev.section.presentation.catalog.Load
-import dev.section.ui.mobile.R
+import dev.section.ui.common.R
+import dev.section.ui.common.colorScheme
+import dev.section.ui.common.drawable
+import dev.section.ui.common.label
 import dev.section.ui.mobile.navigation.Route
 import dev.section.ui.mobile.shell.Choice
 import dev.section.ui.mobile.shell.ChoiceSheet
@@ -53,10 +56,7 @@ import dev.section.ui.mobile.shell.LoadFailed
 import dev.section.ui.mobile.shell.RefreshBox
 import dev.section.ui.mobile.shell.TabPage
 import dev.section.ui.mobile.shell.TitleImage
-import dev.section.ui.mobile.shell.drawable
 import dev.section.ui.mobile.shell.posterGrid
-import dev.section.ui.mobile.theme.colorScheme
-import dev.section.ui.mobile.theme.label
 import kotlinx.coroutines.flow.drop
 import dev.section.designsystem.R as DesignR
 
@@ -118,13 +118,6 @@ internal fun TitlesTab(
         }
     }
 }
-
-private val TitleSort.label
-    get() = when (this) {
-        TitleSort.Popular -> R.string.sort_popular
-        TitleSort.Newest -> R.string.sort_newest
-        TitleSort.TopRated -> R.string.sort_top_rated
-    }
 
 /** A button that shows the [selected] choice and opens a sheet to change it. */
 @Composable

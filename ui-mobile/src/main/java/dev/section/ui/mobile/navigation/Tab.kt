@@ -2,7 +2,7 @@ package dev.section.ui.mobile.navigation
 
 import androidx.annotation.DrawableRes
 import androidx.annotation.StringRes
-import dev.section.ui.mobile.R
+import dev.section.ui.common.R
 import dev.section.designsystem.R as DesignR
 
 internal enum class Tab(

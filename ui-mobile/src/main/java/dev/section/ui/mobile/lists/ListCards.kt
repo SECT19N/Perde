@@ -36,14 +36,14 @@ import androidx.compose.ui.unit.sp
 import dev.section.designsystem.PerdeRadius
 import dev.section.domain.profile.Profile
 import dev.section.domain.profile.SavedList
-import dev.section.ui.mobile.R
+import dev.section.ui.common.R
+import dev.section.ui.common.colorScheme
+import dev.section.ui.common.content
+import dev.section.ui.common.drawable
+import dev.section.ui.common.label
 import dev.section.ui.mobile.navigation.Route
 import dev.section.ui.mobile.shell.SectionRow
 import dev.section.ui.mobile.shell.TitleImage
-import dev.section.ui.mobile.shell.content
-import dev.section.ui.mobile.shell.drawable
-import dev.section.ui.mobile.theme.colorScheme
-import dev.section.ui.mobile.theme.label
 import dev.section.designsystem.R as DesignR
 
 /** The lists of a profile, for the Home tab. */

@@ -39,8 +39,8 @@ import androidx.compose.ui.unit.sp
 import dev.section.domain.profile.Appearance
 import dev.section.domain.profile.Palette
 import dev.section.domain.profile.PaletteStyle
-import dev.section.ui.mobile.theme.label
-import dev.section.ui.mobile.theme.rememberColorScheme
+import dev.section.ui.common.label
+import dev.section.ui.common.rememberColorScheme
 import dev.section.designsystem.R as DesignR
 
 private val CornerGrow = CubicBezierEasing(0.3f, 1.5f, 0.5f, 1f)

@@ -35,7 +35,7 @@ import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import dev.section.designsystem.PerdeRadius
 import dev.section.domain.profile.Profile
-import dev.section.ui.mobile.R
+import dev.section.ui.common.R
 import dev.section.designsystem.R as DesignR
 
 /**

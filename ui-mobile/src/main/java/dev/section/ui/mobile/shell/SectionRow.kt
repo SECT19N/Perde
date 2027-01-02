@@ -19,7 +19,7 @@ import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
-import dev.section.ui.mobile.R
+import dev.section.ui.common.R
 
 /** A heading above a row that scrolls sideways, with a "See all" button when [onSeeAll] is set. */
 @Composable

@@ -38,7 +38,7 @@ dependencies {
     implementation(libs.coil.compose)
     implementation(libs.coil.network.okhttp)
     implementation(libs.koin.compose.viewmodel)
-    implementation(libs.material.color.utilities)
+    implementation(project(":ui-common"))
     debugImplementation(libs.androidx.compose.ui.tooling)
     testImplementation(libs.junit)
 }

@@ -3,7 +3,7 @@ package dev.section.ui.mobile.account
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.intl.Locale
-import dev.section.ui.mobile.R
+import dev.section.ui.common.R
 import dev.section.ui.mobile.shell.ChoiceSheet
 import dev.section.ui.mobile.shell.Languages
 

@@ -9,6 +9,7 @@ import androidx.compose.ui.text.intl.Locale
 import androidx.core.view.WindowCompat
 import dev.section.domain.profile.Appearance
 import dev.section.domain.profile.Theme
+import dev.section.ui.common.rememberColorScheme
 
 @Composable
 internal fun PerdeMobileTheme(

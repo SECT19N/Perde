@@ -24,14 +24,14 @@ import androidx.core.os.ConfigurationCompat
 import dev.section.designsystem.PerdeRadius
 import dev.section.presentation.catalog.Load
 import dev.section.presentation.catalog.PersonViewModel
-import dev.section.ui.mobile.R
+import dev.section.ui.common.R
+import dev.section.ui.common.formatDate
 import dev.section.ui.mobile.navigation.Route
 import dev.section.ui.mobile.shell.LabelledValues
 import dev.section.ui.mobile.shell.LoadFailed
 import dev.section.ui.mobile.shell.LongText
 import dev.section.ui.mobile.shell.PageHeader
 import dev.section.ui.mobile.shell.TitleImage
-import dev.section.ui.mobile.shell.formatDate
 import dev.section.ui.mobile.shell.posterGrid
 import java.util.Locale
 

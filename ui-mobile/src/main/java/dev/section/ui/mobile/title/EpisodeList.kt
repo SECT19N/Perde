@@ -36,7 +36,8 @@ import androidx.compose.ui.unit.sp
 import dev.section.designsystem.PerdeRadius
 import dev.section.domain.catalog.Episode
 import dev.section.presentation.catalog.Load
-import dev.section.ui.mobile.R
+import dev.section.ui.common.R
+import dev.section.ui.common.seasonName
 import dev.section.ui.mobile.shell.Choice
 import dev.section.ui.mobile.shell.ChoiceSheet
 import dev.section.ui.mobile.shell.LoadFailed
@@ -105,13 +106,6 @@ private fun Header(season: Int, seasons: List<Int>, onSelect: (Int) -> Unit) {
         }
     }
 }
-
-@Composable
-private fun seasonName(season: Int) =
-    if (season == 0) stringResource(R.string.specials) else stringResource(
-        R.string.season_number,
-        season.toString()
-    )
 
 @Composable
 private fun EpisodeRow(episode: Episode, shape: RoundedCornerShape) {

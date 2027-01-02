@@ -32,17 +32,17 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import dev.section.domain.profile.Profile
 import dev.section.domain.profile.SavedList
-import dev.section.ui.mobile.R
+import dev.section.ui.common.R
+import dev.section.ui.common.colorScheme
+import dev.section.ui.common.drawable
+import dev.section.ui.common.label
 import dev.section.ui.mobile.navigation.Route
 import dev.section.ui.mobile.shell.DetailPage
 import dev.section.ui.mobile.shell.PageHeader
 import dev.section.ui.mobile.shell.PerdeSheet
 import dev.section.ui.mobile.shell.SheetButton
-import dev.section.ui.mobile.shell.drawable
 import dev.section.ui.mobile.shell.gridShape
 import dev.section.ui.mobile.shell.posterGrid
-import dev.section.ui.mobile.theme.colorScheme
-import dev.section.ui.mobile.theme.label
 import dev.section.designsystem.R as DesignR
 
 @Composable
