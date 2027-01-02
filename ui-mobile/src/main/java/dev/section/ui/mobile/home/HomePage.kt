@@ -9,7 +9,7 @@ import dev.section.domain.catalog.TitleList
 import dev.section.domain.profile.Profile
 import dev.section.presentation.catalog.HomeViewModel
 import dev.section.presentation.catalog.Load
-import dev.section.ui.mobile.R
+import dev.section.ui.common.R
 import dev.section.ui.mobile.lists.ListRow
 import dev.section.ui.mobile.navigation.Route
 import dev.section.ui.mobile.shell.LoadFailed

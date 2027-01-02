@@ -17,7 +17,7 @@ import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
-import dev.section.ui.mobile.R
+import dev.section.ui.common.R
 import dev.section.designsystem.R as DesignR
 
 @Composable

@@ -32,10 +32,10 @@ import dev.section.domain.catalog.Title
 import dev.section.domain.catalog.TitleDetails
 import dev.section.domain.catalog.TitleKind
 import dev.section.domain.catalog.TitleList
-import dev.section.ui.mobile.R
+import dev.section.ui.common.R
+import dev.section.ui.common.rememberLinkOpener
 import dev.section.ui.mobile.shell.Chip
 import dev.section.ui.mobile.shell.LongText
-import dev.section.ui.mobile.shell.rememberLinkOpener
 import dev.section.ui.mobile.theme.titleSize
 import java.util.Locale
 import dev.section.designsystem.R as DesignR

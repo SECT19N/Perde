@@ -1,6 +1,5 @@
 package dev.section.ui.mobile.shell
 
-import androidx.annotation.DrawableRes
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
@@ -9,7 +8,6 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.semantics.clearAndSetSemantics
@@ -19,40 +17,9 @@ import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import dev.section.designsystem.PerdeFonts
 import dev.section.domain.profile.Profile
-import dev.section.domain.profile.ProfileColour
-import dev.section.domain.profile.ProfileShape
-import dev.section.designsystem.R as DesignR
-
-@get:DrawableRes
-internal val ProfileShape.drawable
-    get() = when (this) {
-        ProfileShape.Gem -> DesignR.drawable.shape_gem
-        ProfileShape.Flower -> DesignR.drawable.shape_flower
-        ProfileShape.Clover -> DesignR.drawable.shape_clover
-        ProfileShape.Cookie -> DesignR.drawable.shape_cookie
-        ProfileShape.Burst -> DesignR.drawable.shape_burst
-        ProfileShape.Sunny -> DesignR.drawable.shape_sunny
-    }
-
-internal val ProfileColour.background
-    get() = when (this) {
-        ProfileColour.Pink -> Color(0xFFFFB3C7)
-        ProfileColour.Blue -> Color(0xFF9FD4FF)
-        ProfileColour.Orange -> Color(0xFFFF8F5C)
-        ProfileColour.Yellow -> Color(0xFFFFE08A)
-        ProfileColour.Green -> Color(0xFFB7E0A5)
-        ProfileColour.Purple -> Color(0xFFD7C2FF)
-    }
-
-internal val ProfileColour.content
-    get() = when (this) {
-        ProfileColour.Pink -> Color(0xFF5A0F2B)
-        ProfileColour.Blue -> Color(0xFF00344F)
-        ProfileColour.Orange -> Color(0xFF3F1200)
-        ProfileColour.Yellow -> Color(0xFF3B2A00)
-        ProfileColour.Green -> Color(0xFF12361A)
-        ProfileColour.Purple -> Color(0xFF2E1760)
-    }
+import dev.section.ui.common.background
+import dev.section.ui.common.content
+import dev.section.ui.common.drawable
 
 /** The shape and first letter of [profile]. */
 @Composable

@@ -49,6 +49,7 @@ import dev.section.presentation.catalog.PeopleViewModel
 import dev.section.presentation.catalog.PersonViewModel
 import dev.section.presentation.catalog.TitleViewModel
 import dev.section.presentation.profile.ProfilesViewModel
+import dev.section.ui.common.R
 import dev.section.ui.mobile.account.AccountPage
 import dev.section.ui.mobile.appearance.AppearancePage
 import dev.section.ui.mobile.browse.BrowsePage

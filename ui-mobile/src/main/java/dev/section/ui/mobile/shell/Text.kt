@@ -19,18 +19,13 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
-import androidx.compose.ui.platform.LocalUriHandler
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.text.style.TextDirection
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import dev.section.ui.mobile.R
-import java.text.DateFormat
-import java.text.ParseException
-import java.text.SimpleDateFormat
-import java.util.Locale
+import dev.section.ui.common.R
 
 /** Text cut to [lines] lines, with a "See more" button when it is longer. */
 @Composable
@@ -103,26 +98,6 @@ internal fun LabelledValues(vararg values: Pair<Int, String?>) {
                     style = MaterialTheme.typography.bodyLarge
                 )
             }
-        }
-    }
-}
-
-/** Writes a date such as "2024-02-27" the way [locale] does. */
-internal fun formatDate(date: String, locale: Locale): String = try {
-    SimpleDateFormat("yyyy-MM-dd", Locale.ROOT).parse(date)
-        ?.let { DateFormat.getDateInstance(DateFormat.LONG, locale).format(it) } ?: date
-} catch (_: ParseException) {
-    date
-}
-
-/** Returns a function that opens a link, or does nothing when no app can. */
-@Composable
-internal fun rememberLinkOpener(): (String) -> Unit {
-    val handler = LocalUriHandler.current
-    return { link ->
-        try {
-            handler.openUri(link)
-        } catch (_: IllegalArgumentException) {
         }
     }
 }

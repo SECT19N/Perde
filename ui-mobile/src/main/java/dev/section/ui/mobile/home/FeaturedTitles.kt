@@ -51,7 +51,7 @@ import androidx.compose.ui.unit.sp
 import dev.section.domain.catalog.Title
 import dev.section.domain.catalog.TitleKind
 import dev.section.domain.profile.Profile
-import dev.section.ui.mobile.R
+import dev.section.ui.common.R
 import dev.section.ui.mobile.lists.SaveSheet
 import dev.section.ui.mobile.shell.TitleImage
 import dev.section.ui.mobile.theme.titleSize

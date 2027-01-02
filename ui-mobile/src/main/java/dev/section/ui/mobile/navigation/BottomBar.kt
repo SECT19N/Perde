@@ -49,7 +49,7 @@ import androidx.compose.ui.unit.DpOffset
 import androidx.compose.ui.unit.dp
 import dev.section.designsystem.PerdeColors
 import dev.section.designsystem.PerdeMotion
-import dev.section.ui.mobile.R
+import dev.section.ui.common.R
 import dev.section.ui.mobile.theme.PerdeMobileTheme
 import dev.section.designsystem.R as DesignR
 

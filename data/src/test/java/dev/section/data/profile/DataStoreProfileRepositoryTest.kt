@@ -1,9 +1,12 @@
 package dev.section.data.profile
 
+import dev.section.domain.catalog.Title
+import dev.section.domain.catalog.TitleKind
 import dev.section.domain.profile.Appearance
 import dev.section.domain.profile.Playback
 import dev.section.domain.profile.Profile
 import dev.section.domain.profile.Profiles
+import dev.section.domain.profile.SavedList
 import dev.section.domain.profile.Theme
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
@@ -61,6 +64,15 @@ class DataStoreProfileRepositoryTest {
     fun `values from another version fall back to the defaults`() {
         file.writeText("""{"all":[{"id":"1","name":"Dana","language":"en","shape":"Heart","new":1}]}""")
         assertEquals(Profile("1", "Dana", "en"), session { _, loaded -> loaded.selected })
+    }
+
+    @Test
+    fun `saved titles without a description still load`() {
+        file.writeText(
+            """{"all":[{"id":"1","name":"Dana","language":"en","lists":[{"id":"a","titles":[{"id":1,"kind":"Movie","name":"Dune"}]}]}]}""",
+        )
+        val expected = listOf(SavedList("a", titles = listOf(Title(1, TitleKind.Movie, "Dune"))))
+        assertEquals(expected, session { _, loaded -> loaded.selected?.lists })
     }
 
     @Test

@@ -20,6 +20,7 @@ data class Title(
     val rating: Double? = null,
     val poster: String? = null,
     val backdrop: String? = null,
+    val description: String = "",
 )
 
 /**

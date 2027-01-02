@@ -10,7 +10,8 @@ import androidx.compose.ui.tooling.preview.Preview
 import dev.section.domain.profile.OnLeave
 import dev.section.domain.profile.Playback
 import dev.section.domain.profile.VideoQuality
-import dev.section.ui.mobile.R
+import dev.section.ui.common.R
+import dev.section.ui.common.speedLabel
 import dev.section.ui.mobile.shell.Choice
 import dev.section.ui.mobile.shell.DetailPage
 import dev.section.ui.mobile.shell.Languages

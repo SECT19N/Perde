@@ -49,7 +49,7 @@ import dev.section.domain.catalog.Title
 import dev.section.domain.profile.Profile
 import dev.section.presentation.catalog.Load
 import dev.section.presentation.catalog.TitleViewModel
-import dev.section.ui.mobile.R
+import dev.section.ui.common.R
 import dev.section.ui.mobile.lists.SaveSheet
 import dev.section.ui.mobile.navigation.Route
 import dev.section.ui.mobile.shell.LoadFailed

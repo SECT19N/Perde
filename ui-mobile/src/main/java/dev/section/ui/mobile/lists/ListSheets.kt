@@ -30,19 +30,16 @@ import androidx.compose.ui.unit.sp
 import dev.section.domain.catalog.Title
 import dev.section.domain.profile.Profile
 import dev.section.domain.profile.SavedList
-import dev.section.ui.mobile.R
+import dev.section.ui.common.R
+import dev.section.ui.common.colorScheme
+import dev.section.ui.common.content
+import dev.section.ui.common.drawable
+import dev.section.ui.common.label
 import dev.section.ui.mobile.shell.NameField
 import dev.section.ui.mobile.shell.PerdeSheet
 import dev.section.ui.mobile.shell.SheetButton
-import dev.section.ui.mobile.shell.content
-import dev.section.ui.mobile.shell.drawable
-import dev.section.ui.mobile.theme.colorScheme
-import dev.section.ui.mobile.theme.label
-import dev.section.designsystem.R as DesignR
 import java.util.UUID
-
-internal val SavedList.label
-    @Composable get() = name.ifEmpty { stringResource(R.string.watch_later) }
+import dev.section.designsystem.R as DesignR
 
 /** A sheet for choosing which lists [title] is in. */
 @Composable

@@ -26,6 +26,7 @@ internal data class TmdbTitle(
     val mediaType: String? = null,
     val title: String? = null,
     val name: String? = null,
+    val overview: String = "",
     val releaseDate: String? = null,
     val firstAirDate: String? = null,
     val voteAverage: Double = 0.0,
@@ -229,6 +230,7 @@ internal fun List<TmdbTitle>.toTitles(kind: TitleKind): List<Title> = mapNotNull
         rating = it.voteAverage.takeIf { rating -> rating > 0 },
         poster = "$IMAGES/w342${it.posterPath}",
         backdrop = "$IMAGES/w1280${it.backdropPath}",
+        description = it.overview,
     )
 }.distinctBy { it.kind to it.id }
 

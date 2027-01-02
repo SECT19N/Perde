@@ -48,16 +48,16 @@ import dev.section.domain.catalog.Review
 import dev.section.domain.catalog.TitleDetails
 import dev.section.domain.catalog.TitleKind
 import dev.section.domain.catalog.Video
-import dev.section.ui.mobile.R
+import dev.section.ui.common.R
+import dev.section.ui.common.rememberLinkOpener
+import dev.section.ui.common.titleFacts
 import dev.section.ui.mobile.navigation.Route
 import dev.section.ui.mobile.shell.Chip
 import dev.section.ui.mobile.shell.LabelledValues
 import dev.section.ui.mobile.shell.LongText
 import dev.section.ui.mobile.shell.SectionRow
 import dev.section.ui.mobile.shell.TitleImage
-import dev.section.ui.mobile.shell.formatDate
 import dev.section.ui.mobile.shell.listShape
-import dev.section.ui.mobile.shell.rememberLinkOpener
 import java.util.Locale
 import dev.section.designsystem.R as DesignR
 
@@ -223,24 +223,9 @@ internal fun SeriesCard(series: FilmSeries, onOpen: (Route) -> Unit) {
 internal fun FactList(kind: TitleKind, details: TitleDetails) {
     val locale = ConfigurationCompat.getLocales(LocalConfiguration.current)[0] ?: Locale.ENGLISH
     val openLink = rememberLinkOpener()
-    val isMovie = kind == TitleKind.Movie
     val facts = details.facts
     Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
-        LabelledValues(
-            (if (isMovie) R.string.director else R.string.creator) to details.makers.joinToString(),
-            R.string.writers to facts.writers.joinToString(),
-            R.string.release_date to facts.releaseDate?.let { formatDate(it, locale) },
-            R.string.episodes to facts.episodes?.toString(),
-            R.string.original_language to facts.language?.let {
-                Locale.forLanguageTag(it).getDisplayLanguage(locale)
-            },
-            R.string.country to facts.countries.joinToString {
-                Locale.Builder().setRegion(it).build().getDisplayCountry(locale)
-            },
-            (if (isMovie) R.string.studios else R.string.networks) to facts.companies.joinToString(),
-            R.string.budget to facts.budget?.let(::dollars),
-            R.string.revenue to facts.revenue?.let(::dollars),
-        )
+        LabelledValues(*titleFacts(kind, details, locale).toTypedArray())
         Row(
             Modifier.padding(horizontal = 16.dp),
             horizontalArrangement = Arrangement.spacedBy(8.dp)
@@ -250,8 +235,6 @@ internal fun FactList(kind: TitleKind, details: TitleDetails) {
         }
     }
 }
-
-private fun dollars(amount: Long) = "\u200E$%,d".format(Locale.ENGLISH, amount)
 
 internal fun LazyListScope.reviewList(reviews: List<Review>) {
     itemsIndexed(reviews) { i, review ->

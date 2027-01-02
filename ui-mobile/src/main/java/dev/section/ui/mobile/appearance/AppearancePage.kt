@@ -21,7 +21,8 @@ import dev.section.domain.profile.Appearance
 import dev.section.domain.profile.Contrast
 import dev.section.domain.profile.Palette
 import dev.section.domain.profile.Theme
-import dev.section.ui.mobile.R
+import dev.section.ui.common.R
+import dev.section.ui.common.label
 import dev.section.ui.mobile.shell.Choice
 import dev.section.ui.mobile.shell.DetailPage
 import dev.section.ui.mobile.shell.Setting
@@ -29,7 +30,6 @@ import dev.section.ui.mobile.shell.SettingGroup
 import dev.section.ui.mobile.shell.StepSlider
 import dev.section.ui.mobile.shell.choiceSetting
 import dev.section.ui.mobile.theme.PerdeMobileTheme
-import dev.section.ui.mobile.theme.label
 import dev.section.designsystem.R as DesignR
 
 @Composable

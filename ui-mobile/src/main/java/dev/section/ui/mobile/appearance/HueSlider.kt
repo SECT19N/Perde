@@ -25,8 +25,8 @@ import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.dp
-import dev.section.ui.mobile.R
-import dev.section.ui.mobile.theme.hueColor
+import dev.section.ui.common.R
+import dev.section.ui.common.hueColor
 import kotlin.math.roundToInt
 
 private val Hues = List(13) { hueColor(it * 30 % 360) }

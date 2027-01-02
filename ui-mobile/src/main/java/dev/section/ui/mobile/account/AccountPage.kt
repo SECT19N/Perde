@@ -36,7 +36,8 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import dev.section.domain.profile.Profile
 import dev.section.domain.profile.Profiles
-import dev.section.ui.mobile.R
+import dev.section.ui.common.R
+import dev.section.ui.common.label
 import dev.section.ui.mobile.profile.EditProfileSheet
 import dev.section.ui.mobile.profile.NewProfileSheet
 import dev.section.ui.mobile.shell.DetailPage
@@ -44,7 +45,6 @@ import dev.section.ui.mobile.shell.ProfileBadge
 import dev.section.ui.mobile.shell.Setting
 import dev.section.ui.mobile.shell.SettingGroup
 import dev.section.ui.mobile.theme.PerdeMobileTheme
-import dev.section.ui.mobile.theme.label
 import dev.section.designsystem.R as DesignR
 
 private val ProfileGrow = CubicBezierEasing(0.3f, 1.6f, 0.5f, 1f)

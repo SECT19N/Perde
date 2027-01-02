@@ -43,7 +43,7 @@ class TmdbCatalogTest {
     fun `home leaves out people, adult titles and titles without images`() = runBlocking {
         val images = """"poster_path":"/p.jpg","backdrop_path":"/b.jpg""""
         val list = """{"results":[
-            {"id":1,"media_type":"movie","title":"Dune","release_date":"2021-09-15","vote_average":7.8,$images},
+            {"id":1,"media_type":"movie","title":"Dune","overview":"Sand.","release_date":"2021-09-15","vote_average":7.8,$images},
             {"id":2,"media_type":"tv","name":"Dark","first_air_date":"","vote_average":0,$images},
             {"id":3,"media_type":"person","name":"Someone"},
             {"id":4,"media_type":"movie","title":"Adult","adult":true,$images},
@@ -55,7 +55,7 @@ class TmdbCatalogTest {
         val backdrop = "https://image.tmdb.org/t/p/w1280/b.jpg"
         assertEquals(
             listOf(
-                Title(1, TitleKind.Movie, "Dune", "2021", 7.8, poster, backdrop),
+                Title(1, TitleKind.Movie, "Dune", "2021", 7.8, poster, backdrop, "Sand."),
                 Title(2, TitleKind.Series, "Dark", null, null, poster, backdrop),
             ),
             home?.featured,
